@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Zigzug</string>
+
+    <string name="token_anchor">Anchor</string>
+    <string name="token_bolt">Bolt</string>
+    <string name="token_cactus">Cactus</string>
+    <string name="token_duck">Duck</string>
+    <string name="token_fish">Fish</string>
+    <string name="token_house">House</string>
+    <string name="token_key">Key</string>
+    <string name="token_moon">Moon</string>
+    <string name="token_paw">Paw</string>
+    <string name="token_rocket">Rocket</string>
+    <string name="token_sun">Sun</string>
+    <string name="token_umbrella">Umbrella</string>
+
+    <string name="back">Back</string>
+    <string name="continue_button">Continue</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+
+    <string name="start_tagline">A new turn order in each round</string>
+    <string name="start_continue">Continue the game</string>
+    <plurals name="start_same_table">
+        <item quantity="one">Same table, %d player</item>
+        <item quantity="other">Same table, %d players</item>
+    </plurals>
+    <string name="start_new_table">New table</string>
+    <string name="start_print">Print your tokens</string>
+
+    <string name="who_title">Who plays?</string>
+    <string name="who_text">Tap the tokens that you use. No tokens? Use names, or print the tokens.</string>
+    <string name="who_print">Print tokens</string>
+    <string name="who_names">Names</string>
+    <string name="who_too_few">Select 2 or more</string>
+    <plurals name="who_continue">
+        <item quantity="one">%d player. Continue</item>
+        <item quantity="other">%d players. Continue</item>
+    </plurals>
+
+    <string name="names_title">Names</string>
+    <string name="names_text">Optional. An empty field keeps the symbol name.</string>
+    <string name="names_add">Add player</string>
+    <string name="names_field">Name for %s</string>
+
+    <string name="seats_question">Where is %s?</string>
+    <string name="seats_hint">Tap the screen edge near your seat.</string>
+    <string name="seats_even">Spread evenly</string>
+    <string name="seats_done">All players have a seat</string>
+    <string name="seats_done_hint">The app points to these seats. Do not turn the phone during the game.</string>
+    <string name="seats_again">Start again</string>
+
+    <string name="style_title">Game style</string>
+    <string name="style_adjust">Adjust</string>
+    <string name="style_start">Start</string>
+    <string name="style_seat">Seat order</string>
+    <string name="style_seat_text">The classic. No changes.</string>
+    <string name="style_drift">Drift</string>
+    <string name="style_drift_text">Small changes in each round.</string>
+    <string name="style_bluff">Bluff</string>
+    <string name="style_bluff_text">New order. Only the next player shows.</string>
+    <string name="style_strategy">Strategy</string>
+    <string name="style_strategy_text">New order. The full round shows.</string>
+    <string name="style_storm">Storm</string>
+    <string name="style_storm_text">Pure luck. Two turns in a row can occur.</string>
+    <string name="style_stream">Stream</string>
+    <string name="style_stream_text">No rounds. It can be you at any time.</string>
+    <string name="style_own">Own style</string>
+
+    <string name="adjust_title">Adjust</string>
+    <string name="adjust_styles">Styles</string>
+    <string name="adjust_form">Loop</string>
+    <string name="adjust_form_rounds">Rounds</string>
+    <string name="adjust_form_stream">Stream</string>
+    <string name="adjust_mix">Mix</string>
+    <string name="adjust_mix_same">Same</string>
+    <string name="adjust_mix_stir">Stir</string>
+    <string name="adjust_mix_shake">Shake</string>
+    <string name="adjust_mix_storm">Storm</string>
+    <string name="adjust_fair_start">Fair start</string>
+    <string name="adjust_new_neighbors">New neighbors</string>
+    <string name="adjust_preview">Preview</string>
+    <string name="adjust_preview_round">Full round</string>
+    <string name="adjust_preview_next">Next player</string>
+    <string name="adjust_preview_none">None</string>
+    <string name="adjust_after_round">After a round</string>
+    <string name="adjust_go_on">Go on</string>
+    <string name="adjust_pause">Pause</string>
+    <string name="adjust_leave">A player leaves</string>
+    <string name="adjust_leave_now">Immediately</string>
+    <string name="adjust_leave_round">After the round</string>
+    <string name="adjust_end">The game ends when</string>
+    <string name="adjust_end_left">One is left</string>
+    <string name="adjust_end_out">One is out</string>
+
+    <string name="round_label">Round</string>
+    <string name="round_number">Round %d</string>
+    <string name="round_tap">Tap to start</string>
+
+    <string name="turn_next">Next</string>
+    <string name="turn_next_name">Next: %s</string>
+    <string name="turn_description">%s plays. Tap for the next turn.</string>
+    <string name="turn_action">Next turn</string>
+    <string name="turn_undo">Undo</string>
+    <string name="turn_menu">Menu</string>
+    <string name="turn_player_menu">Player menu</string>
+
+    <string name="player_out">Out of the game</string>
+    <string name="player_out_round">Out after this round</string>
+    <string name="player_stay">Stay in the game</string>
+    <string name="player_skip">Skip this round</string>
+    <string name="player_skip_stream">Skip one turn</string>
+    <string name="player_next">Goes next</string>
+    <string name="back_to_game">Back to the game</string>
+
+    <plurals name="menu_status">
+        <item quantity="one">%1$s style, %2$d player in the game</item>
+        <item quantity="other">%1$s style, %2$d players in the game</item>
+    </plurals>
+    <string name="menu_bring_back">Out. Tap to bring back.</string>
+    <string name="menu_sound">Sound</string>
+    <string name="menu_vibration">Vibration</string>
+    <string name="menu_names">Change names</string>
+    <string name="menu_new_table">New table</string>
+    <string name="menu_end">End the game</string>
+
+    <string name="result_title">Order of leaving</string>
+    <string name="result_text">The first player out is at the top.</string>
+    <string name="result_text_bluff">In Bluff, the first player out wins.</string>
+    <string name="result_still_in">%s (still in)</string>
+    <string name="result_again">Same table again</string>
+
+    <string name="print_title">Print your tokens</string>
+    <string name="print_text">For 3D printers that print with 4 colors.</string>
+    <string name="print_slicer">Your slicer</string>
+    <string name="print_slicer_bambu" translatable="false">Bambu, Orca</string>
+    <string name="print_slicer_prusa" translatable="false">Prusa</string>
+    <string name="print_slicer_other">Other</string>
+    <string name="print_tokens">Tokens</string>
+    <string name="print_all">All 12</string>
+    <string name="print_test">Test: one duck</string>
+    <string name="print_zip">The ZIP file has the full set and each token. Load all files of one folder as one object.</string>
+    <string name="print_filaments">Set these filaments first. Use 0.2 mm layers.</string>
+    <string name="color_black">black</string>
+    <string name="color_white">white</string>
+    <string name="color_orange">orange</string>
+    <string name="color_blue">blue</string>
+    <string name="print_settings">Set “Interface shells” to on. No supports.</string>
+    <string name="print_plate">The 12 tokens need 215 x 145 mm, plus the prime tower.</string>
+    <string name="print_share">Share</string>
+    <string name="print_save">Save file</string>
+    <string name="print_saved">The file is saved.</string>
+    <string name="print_failed">The app could not save the file. Try a different folder.</string>
+</resources>
