@@ -1,0 +1,57 @@
+name: Release
+
+# A new versionName on main gives a new release. Without the signing secrets, nothing happens.
+on:
+  push:
+    branches: [main]
+    paths: ["app/build.gradle.kts"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEYSTORE_BASE64: ${{ secrets.ZIGZUG_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for a new version
+        id: version
+        run: |
+          version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::The signing secrets are missing. No release."
+          elif gh release view "v$version" > /dev/null 2>&1; then
+            echo "The release v$version exists."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-java@v6
+        if: steps.version.outputs.new
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        if: steps.version.outputs.new
+      - name: Test and build
+        if: steps.version.outputs.new
+        env:
+          ZIGZUG_KEYSTORE: ${{ runner.temp }}/zigzug.jks
+          ZIGZUG_KEYSTORE_PASSWORD: ${{ secrets.ZIGZUG_KEYSTORE_PASSWORD }}
+        run: |
+          base64 -d <<< "$KEYSTORE_BASE64" > "$ZIGZUG_KEYSTORE"
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease
+          rm "$ZIGZUG_KEYSTORE"
+          cp app/build/outputs/apk/release/app-release.apk zigzug.apk
+      - name: Publish
+        if: steps.version.outputs.new
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" zigzug.apk tokens/print/* \
+            --target "$GITHUB_SHA" --title "Zigzug ${{ steps.version.outputs.tag }}" --generate-notes
