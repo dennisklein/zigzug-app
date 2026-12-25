@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zigzug: a new turn order for each round of your card game</title>
+<meta name="description" content="Zigzug is a free Android app for card game nights. The phone lies in the middle of the table and shows whose turn it is, in a new order each round.">
+<meta name="theme-color" content="#FF6A13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zigzug">
+<meta property="og:description" content="A new turn order for each round of your card game. Free Android app, with 12 player tokens to print.">
+<meta property="og:url" content="https://dennisklein.github.io/zigzug-app/">
+<meta property="og:image" content="https://dennisklein.github.io/zigzug-app/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dennisklein.github.io/zigzug-app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="turn-engine.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+
+<header class="band orange">
+  <div class="in">
+    <nav aria-label="Page sections">
+      <a class="logo" href="#top"><svg aria-hidden="true"><use href="symbols.svg#token-bolt"/></svg>Zigzug</a>
+      <a href="#video">Video</a>
+      <a href="#play">How to play</a>
+      <a href="#styles">Game styles</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#install">Install</a>
+    </nav>
+    <div class="hero" id="top">
+      <div class="pitch">
+        <h1>A new turn order for each round</h1>
+        <p class="lead">Put your phone in the middle of the table. It shows whose turn it is. Tap it, and the next player is on.</p>
+        <p class="actions">
+          <a class="button" data-get href="#install">Get the app</a>
+          <a class="button line" href="#video">Watch the video</a>
+        </p>
+        <p class="note" data-status>Free for Android 8.0 or later</p>
+      </div>
+      <div class="demo" hidden>
+        <div class="table" id="table">
+          <button class="phone" id="phone" type="button" aria-label="Demo: tap for the next turn"></button>
+        </div>
+        <div class="log">
+          <p id="hint"><b>Try it.</b> Tap the phone.</p>
+          <div id="rounds" aria-hidden="true"></div>
+          <p class="sr" id="live" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band black" id="video">
+  <div class="in film">
+    <div>
+      <h2>See a full game of Bluff</h2>
+      <p>In Bluff, also known as Cheat or BS, each turn has a fixed rank: aces, then twos, then threes. In seat order, you know all your ranks before the first card. So you can plan each lie.</p>
+      <p>With Zigzug, you know only who is next.</p>
+      <p class="note">2 min 18 s, no sound. <span id="size">The download is approximately 5 MB.</span></p>
+    </div>
+    <div class="screen">
+      <video id="film" controls playsinline muted preload="none" poster="media/bluff-wide.jpg" aria-label="Video: a game of Bluff with five players and Zigzug">
+        <source src="media/bluff-tall.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="media/bluff-wide.mp4" type="video/mp4">
+      </video>
+      <button id="start" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Play the video</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="play">
+  <div class="in">
+    <h2>Four short steps, then you only tap</h2>
+    <p>Zigzug remembers your last table. For the next game, tap “Same table”.</p>
+    <ol class="steps" tabindex="0" aria-label="Steps to start a game">
+      <li><img src="media/who.webp" width="540" height="1170" loading="lazy" alt="Screen “Who plays?” with the 12 tokens. Five are selected."><h3>1. Pick the players</h3><p>Two to twelve players can play. Each player takes a token. Tap the same symbols on the screen.</p></li>
+      <li><img src="media/names.webp" width="540" height="1170" loading="lazy" alt="Screen “Names” with one text field for each player."><h3>2. Type names, if you like</h3><p>No printed tokens? Then the app shows your names. A player without a name keeps the symbol.</p></li>
+      <li><img src="media/seats.webp" width="540" height="1170" loading="lazy" alt="Black screen with the moon symbol and the question “Where is Moon?”"><h3>3. Show your seats</h3><p>Put the phone in the middle. Each player taps the screen edge that is nearest to them.</p></li>
+      <li><img src="media/style.webp" width="540" height="1170" loading="lazy" alt="Screen “Game style” with six styles. Bluff is selected."><h3>4. Choose a game style</h3><p>Start with “Bluff” if you are not sure. <a href="#styles">Compare the six styles</a>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band blue" id="game">
+  <div class="in during">
+    <div>
+      <h2>During the game</h2>
+      <dl>
+        <div><dt>Tap anywhere</dt><dd>Your turn is over. The screen changes to the color and the symbol of the next player.</dd></div>
+        <div><dt>Hold a symbol</dt><dd>The menu for that player opens. Select <b>Out of the game</b>, <b>Skip this round</b> or <b>Goes next</b>.</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</dt><dd>Goes back one step, as often as you want. It also brings back a player that went out by mistake.</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</dt><dd>Change names, bring a player back, switch off the sound or the vibration, start a new table or end the game.</dd></div>
+      </dl>
+      <p><b>The arrow points to a seat.</b> So do not turn the phone during the game. If it moves, follow the symbol and not the arrow.</p>
+      <p><b>When do you tap in Bluff?</b> Tap when the time to call “Bluff” is over. If somebody calls, sort it out first and then tap.</p>
+    </div>
+    <div class="pair">
+      <img src="media/turn.webp" width="540" height="1170" loading="lazy" alt="Turn screen: a large umbrella, the name Ben and an arrow point to the seat. Lea is marked as next.">
+      <img src="media/player.webp" width="540" height="1170" loading="lazy" alt="Player menu for Cactus with the buttons Out of the game, Skip this round, Goes next and Back to the game.">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="styles">
+  <div class="in">
+    <h2>Six game styles, from calm to wild</h2>
+    <div class="chips" id="chips" role="group" aria-label="Game style"></div>
+    <div class="lab" hidden>
+      <div class="about">
+        <h3 id="sname"></h3>
+        <p id="stext"></p>
+        <p class="note">With five players:</p>
+        <dl id="facts"></dl>
+        <button class="button line" id="again" type="button">Shuffle again</button>
+      </div>
+      <figure>
+        <svg id="braid" role="img" aria-label="Example of the turn order in five rounds"></svg>
+        <figcaption id="cap"></figcaption>
+      </figure>
+    </div>
+    <details>
+      <summary>Make your own style</summary>
+      <p>Tap “Adjust” on the game style screen. You can change these settings:</p>
+      <table>
+        <thead><tr><th>Setting</th><th>Values</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><th>Loop</th><td>Rounds, Stream</td><td>In rounds, each player has one turn per round. In a stream, the app draws the next player after each turn.</td></tr>
+          <tr><th>Mix</th><td>Same, Stir, Shake, Storm</td><td>How many places a player can move from one round to the next.</td></tr>
+          <tr><th>Fair start</th><td>Off, On</td><td>All players start a round equally often.</td></tr>
+          <tr><th>New neighbors</th><td>Off, On</td><td>You do not follow the same player in two rounds one after the other, if possible.</td></tr>
+          <tr><th>Preview</th><td>Full round, Next player, None</td><td>How much of the order everybody can see.</td></tr>
+          <tr><th>After a round</th><td>Go on, Pause</td><td>A pause gives you time to count points or to deal cards.</td></tr>
+          <tr><th>A player leaves</th><td>Immediately, After the round</td><td>“After the round” lets the player finish the round.</td></tr>
+          <tr><th>The game ends when</th><td>One is left, One is out</td><td>Play for all places, or for one winner only.</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+<section class="band black" id="tokens">
+  <div class="in">
+    <h2>Print the 12 tokens</h2>
+    <p>You can also play with names only. But a token in front of each player makes the symbols easy to find. You need a 3D printer that prints with four colors.</p>
+    <ul class="tokens" id="set">
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-anchor"/></svg>Anchor</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-bolt"/></svg>Bolt</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-cactus"/></svg>Cactus</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-duck"/></svg>Duck</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-fish"/></svg>Fish</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-house"/></svg>House</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-key"/></svg>Key</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-moon"/></svg>Moon</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-paw"/></svg>Paw</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-rocket"/></svg>Rocket</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-sun"/></svg>Sun</li>
+      <li><svg aria-hidden="true"><use href="symbols.svg#token-umbrella"/></svg>Umbrella</li>
+    </ul>
+    <div class="print">
+      <div>
+        <h3>Get the files for your slicer</h3>
+        <p>Print the test token first. It shows if your colors and settings are good.</p>
+        <div class="file"><b>Bambu Studio, OrcaSlicer</b><a download href="tokens/tokens-bambu-orca.3mf">All 12 <small>3MF, 1.3 MB</small></a><a download href="tokens/test-bambu-orca.3mf">Test token <small>3MF, 0.1 MB</small></a></div>
+        <div class="file"><b>PrusaSlicer</b><a download href="tokens/tokens-prusaslicer.3mf">All 12 <small>3MF, 1.3 MB</small></a><a download href="tokens/test-prusaslicer.3mf">Test token <small>3MF, 0.1 MB</small></a></div>
+        <div class="file"><b>Other slicers</b><a download href="tokens/tokens-stl.zip">All 12, and each single token <small>ZIP with STL, 2.6 MB</small></a></div>
+        <p class="note">The app has the same files. They also work there without the internet.</p>
+      </div>
+      <div>
+        <h3>Set up the print</h3>
+        <ol class="spools" aria-label="Filament order"><li>black</li><li>white</li><li>orange</li><li>blue</li></ol>
+        <ul>
+          <li>Set the four filaments in this order, before you open the file.</li>
+          <li>Use 0.2 mm layers and no supports.</li>
+          <li>Set “Interface shells” to on. This keeps the black below the colors solid.</li>
+          <li>All 12 tokens need 215 x 145 mm, plus space for the prime tower. Use two plates on a smaller printer.</li>
+          <li>STL files: load all files of one folder together, as one object.</li>
+        </ul>
+        <p class="note">On a Bambu Lab A1, Bambu Studio calculates 3 h 14 min and 88 g for all 12 tokens, and 42 min and 12 g for the test token.</p>
+      </div>
+      <div>
+        <h3>Use them at the table</h3>
+        <ul>
+          <li>Put your token in front of you, with the color up. The straight edge points to you.</li>
+          <li>Are you out? Turn the token over. The back is black.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band orange" id="install">
+  <div class="in get">
+    <div>
+      <h2>Install Zigzug</h2>
+      <p class="lead" data-lead>The app file is on the releases page of the project.</p>
+      <p class="actions"><a class="button big" data-file href="https://github.com/dennisklein/zigzug-app/releases">Open the releases page</a></p>
+      <p class="note">Android 8.0 or later. Zigzug has no ads and needs no account, no permissions and no internet. It speaks English and German. There is no version for iPhone.</p>
+      <div class="qr"><img src="qr.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p><b>Are you at a computer?</b><br>Scan this code to open the page on your phone.</p></div>
+    </div>
+    <div>
+      <h3>Zigzug is not in an app store. You install the file yourself:</h3>
+      <ol class="how">
+        <li><b>Download <code>zigzug.apk</code>.</b> Your browser can warn you about this type of file. Keep the file.</li>
+        <li><b>Open the file</b> from the download message, or from “Downloads” in your files app.</li>
+        <li><b>Permit the installation.</b> The first time, Android asks if your browser is permitted to install apps. Tap “Settings”, turn on “Allow from this source” and go back.</li>
+        <li><b>Tap “Install”.</b> Then open Zigzug.</li>
+      </ol>
+      <p>The words can be different on your phone. After the installation, you can turn off “Allow from this source” again.</p>
+      <p><b>To update,</b> download the new file and open it. Do not remove the old app first, because this deletes your last table.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="in">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><h3>Can a player have two turns in a row?</h3><p>Only in the “Storm” style, or if you hold a symbol and select “Goes next”. All other styles prevent it.</p></div>
+      <div><h3>What if somebody taps by accident?</h3><p>Tap “Undo”. The app also ignores a second tap in the first 0.6 seconds.</p></div>
+      <div><h3>Which games does it work with?</h3><p>All games where the players take turns one after the other. Do not use a new order if your rules need the seat order, for example to pass cards to the left.</p></div>
+      <div><h3>Does the app collect data?</h3><p>No. It has no permission to use the internet. The names stay on your phone.</p></div>
+      <div><h3>Android blocks the installation. Why?</h3><p>Google extends its check of app developers to all countries in 2027. Then your phone can ask for more steps before you install an app like this one. <a href="https://developer.android.com/developer-verification">Read about the check at Google</a>.</p></div>
+      <div><h3>What does the name mean?</h3><p>“Zug” is German for a turn in a game. The turn goes zigzag across the table.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band black">
+  <div class="in">
+    <p>Zigzug is open source under the <a href="https://github.com/dennisklein/zigzug-app/blob/main/LICENSE">MIT license</a>.</p>
+    <p><a href="https://github.com/dennisklein/zigzug-app">Source code</a> <a href="https://github.com/dennisklein/zigzug-app/releases">All releases</a> <a href="https://github.com/dennisklein/zigzug-app/issues">Report a problem</a></p>
+  </div>
+</footer>
+</body>
+</html>
