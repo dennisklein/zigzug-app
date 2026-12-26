@@ -49,10 +49,11 @@ const TEXT = {
   },
 }[document.documentElement.lang];
 
-/* Version and size of the latest release. Without an answer from GitHub, the general text stays. */
+/* Version and size of the latest release, and the iPhone file if it has one. Without an answer from GitHub, the general text stays. */
 fetch('https://api.github.com/repos/dennisklein/zigzug-app/releases/latest').then(async res => {
   if (!res.ok) return;
   const release = await res.json();
+  document.querySelector('[data-ipa]').hidden = !release.assets.some(a => a.name === 'zigzug-unsigned.ipa');
   const apk = release.assets.find(a => a.name === 'zigzug.apk');
   if (!apk) return;
   const size = (apk.size / 1e6).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 });
@@ -60,6 +61,9 @@ fetch('https://api.github.com/repos/dennisklein/zigzug-app/releases/latest').the
   document.querySelector('[data-status]').textContent = `${TEXT.free}. ${facts}`;
   document.querySelector('[data-lead]').textContent = facts;
 }).catch(() => {});
+
+/* An iPhone cannot use the APK. */
+if (/iPhone|iPod/.test(navigator.userAgent)) $('get').href = '#iphone';
 
 /* Video: the tall version for phones. The choice stays when the phone turns. */
 {
