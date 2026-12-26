@@ -4,6 +4,8 @@ Zigzug gives a card game a new turn order in each round. The phone lies in the m
 
 **[Homepage with video and user guide](https://dennisklein.github.io/zigzug-app/)** · **[Download the app](https://github.com/dennisklein/zigzug-app/releases/latest/download/zigzug.apk)** (Android 8.0 or later)
 
+There is also an [app for the iPhone](#sign-the-iphone-file-of-a-release) (iOS 16 or later), but not in the App Store.
+
 - 2 to 12 players, with 3D printed tokens or with names
 - Six game styles, from the usual seat order to pure luck, and eight parameters for your own style
 - Hold a symbol to take a player out, to skip a turn, or to bring a player forward
@@ -20,7 +22,7 @@ Zigzug gives a card game a new turn order in each round. The phone lies in the m
 | `ios/` | The iPhone app: the Xcode project and a test that plays with the app |
 | `tokens/print/` | The print files, which the apps also contain |
 | `site/` | The homepage, plain HTML without a build step. The workflow `pages.yml` publishes it |
-| `ci/` | A script that plays a short game with the real APK |
+| `ci/` | Scripts that play a short game with the real APK and build the iPhone file |
 
 The rules of the turn order are in [`TurnOrder.kt`](shared/src/commonMain/kotlin/io/github/dennisklein/zigzug/game/TurnOrder.kt), and the events of a game are in [`Game.kt`](shared/src/commonMain/kotlin/io/github/dennisklein/zigzug/game/Game.kt).
 
@@ -46,10 +48,14 @@ xcodebuild test -project ios/Zigzug.xcodeproj -scheme Zigzug -destination "platf
 
 Without a Mac, `./gradlew :shared:compileKotlinIosArm64` finds errors in the shared code. The workflow `ios.yml` does the rest: it plays with the app on two simulators and builds an app file without a signature.
 
-## Publish an Android release
+## Sign the iPhone file of a release
 
-1. Increase `versionCode` and `versionName` in `app/build.gradle.kts`.
-2. Merge the change to `main`. The release workflow builds, signs and publishes the APK.
+Zigzug is not in the App Store. The file `zigzug-unsigned.ipa` of a release is for people who sign apps with their own Apple Account, for example with [Sideloadly](https://sideloadly.io) on a computer. With a free account, the app works for 7 days. Then you must sign it again.
+
+## Publish a release
+
+1. Increase `versionCode` and `versionName` in `app/build.gradle.kts`. The iPhone app gets the same version.
+2. Merge the change to `main`. The release workflow builds both apps, signs the APK and publishes the files.
 
 The workflow needs two repository secrets: `ZIGZUG_KEYSTORE_BASE64` (a PKCS12 file with the key `zigzug`) and `ZIGZUG_KEYSTORE_PASSWORD`. Always use the same key, because Android refuses an update with a different key.
 
