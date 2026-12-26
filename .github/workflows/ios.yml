@@ -12,6 +12,7 @@ on:
       - "*.gradle.kts"
       - "gradle.properties"
       - "gradlew"
+      - "ci/build-ipa.sh"
       - ".github/workflows/ios.yml"
   pull_request:
     paths: *app
@@ -91,15 +92,9 @@ jobs:
           path: ~/.konan
           key: konan-device-${{ hashFiles('gradle/libs.versions.toml') }}
       - name: Build the release without a signature
-        run: |
-          xcodebuild archive -project ios/Zigzug.xcodeproj -scheme Zigzug -archivePath build/Zigzug.xcarchive \
-            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO
-          mv build/Zigzug.xcarchive/Products/Applications Payload
-          zip -qry Zigzug-unsigned.ipa Payload
-          ls -l Zigzug-unsigned.ipa
-          find Payload -type f | sed 's/^/  /' | head -60
+        run: ci/build-ipa.sh
       - uses: actions/upload-artifact@v7
         with:
           name: ios-app-unsigned
-          path: Zigzug-unsigned.ipa
+          path: build/zigzug-unsigned.ipa
           retention-days: 7
