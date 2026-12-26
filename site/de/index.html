@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zigzug: jede Runde eine neue Reihenfolge für euer Kartenspiel</title>
+<meta name="description" content="Zigzug ist eine kostenlose Android-App für den Spieleabend. Das Handy liegt in der Mitte vom Tisch und zeigt, wer am Zug ist, in jeder Runde in neuer Reihenfolge.">
+<meta name="theme-color" content="#FF6A13">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Zigzug">
+<meta property="og:description" content="Jede Runde eine neue Reihenfolge für euer Kartenspiel. Kostenlose Android-App mit 12 Spielmarken zum Drucken.">
+<meta property="og:url" content="https://dennisklein.github.io/zigzug-app/de/">
+<meta property="og:image" content="https://dennisklein.github.io/zigzug-app/media/share-de.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dennisklein.github.io/zigzug-app/de/">
+<link rel="alternate" hreflang="en" href="https://dennisklein.github.io/zigzug-app/">
+<link rel="alternate" hreflang="de" href="https://dennisklein.github.io/zigzug-app/de/">
+<link rel="alternate" hreflang="x-default" href="https://dennisklein.github.io/zigzug-app/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../turn-engine.js" defer></script>
+<script src="../page.js" defer></script>
+</head>
+<body>
+
+<header class="band orange">
+  <div class="in">
+    <div class="bar">
+      <a class="logo" href="#top"><svg aria-hidden="true"><use href="../symbols.svg#token-bolt"/></svg>Zigzug</a>
+      <nav aria-label="Abschnitte der Seite">
+        <a href="#video">Video</a>
+        <a href="#play">So geht’s</a>
+        <a href="#styles">Spielstile</a>
+        <a href="#tokens">Spielmarken</a>
+        <a href="#install">Installieren</a>
+      </nav>
+      <div class="langs">
+        <a href="../" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0 0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0 0 40"/><path stroke="#fff" stroke-width="14" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a>
+        <a href="./" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M0 0h60v14H0z"/><path fill="#D00" d="M0 13.3h60v14H0z"/><path fill="#FFCE00" d="M0 26.7h60V40H0z"/></svg>DE</a>
+      </div>
+    </div>
+    <div class="hero" id="top">
+      <div class="pitch">
+        <h1>Jede Runde eine neue Reihenfolge</h1>
+        <p class="lead">Leg dein Handy in die Mitte vom Tisch. Es zeigt, wer am Zug ist. Ein Tipp, und der Nächste ist dran.</p>
+        <p class="actions">
+          <a class="button" data-get href="#install">App holen</a>
+          <a class="button line" href="#video">Video ansehen</a>
+        </p>
+        <p class="note" data-status>Kostenlos für Android ab 8.0</p>
+      </div>
+      <div class="demo" hidden>
+        <div class="table" id="table">
+          <button class="phone" id="phone" type="button" aria-label="Demo: tippen für den nächsten Zug"></button>
+        </div>
+        <div class="log">
+          <p id="hint"><b>Probier es aus.</b> Tippe auf das Handy.</p>
+          <div id="rounds" aria-hidden="true"></div>
+          <p class="sr" id="live" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band black" id="video">
+  <div class="in film">
+    <div>
+      <h2>Eine ganze Partie Bluff</h2>
+      <p>Bei Bluff, auch als Lügen bekannt, hat jeder Zug einen festen Kartenwert: erst Asse, dann Zweien, dann Dreien. Geht es nach der Sitzordnung, kennst du alle deine Werte schon vor der ersten Karte. So kannst du jede Lüge planen.</p>
+      <p>Mit Zigzug weißt du nur, wer als Nächstes dran ist.</p>
+      <p class="note">2 min 18 s, ohne Ton, Texte auf Englisch. <span id="size">Der Download hat etwa 5 MB.</span></p>
+    </div>
+    <div class="screen">
+      <video id="film" controls playsinline muted preload="none" poster="../media/bluff-wide.jpg" aria-label="Video: eine Partie Bluff mit fünf Spielern und Zigzug">
+        <source src="../media/bluff-tall.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="../media/bluff-wide.mp4" type="video/mp4">
+      </video>
+      <button id="start" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Video starten</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="play">
+  <div class="in">
+    <h2>Vier kurze Schritte, dann nur noch tippen</h2>
+    <p>Zigzug merkt sich euren letzten Tisch. Für das nächste Spiel tippst du auf „Gleicher Tisch“.</p>
+    <ol class="steps" tabindex="0" aria-label="Schritte zum Spielstart">
+      <li><img src="../media/de/who.webp" width="540" height="1170" loading="lazy" alt="Bildschirm „Wer spielt mit?“ mit den 12 Spielmarken. Fünf sind ausgewählt."><h3>1. Spieler wählen</h3><p>Zwei bis zwölf Spieler können mitmachen. Jeder nimmt eine Marke. Tippt die gleichen Symbole auf dem Bildschirm an.</p></li>
+      <li><img src="../media/de/names.webp" width="540" height="1170" loading="lazy" alt="Bildschirm „Namen“ mit einem Textfeld für jeden Spieler."><h3>2. Namen eingeben, wenn ihr wollt</h3><p>Keine gedruckten Marken? Dann zeigt die App eure Namen. Wer keinen Namen eingibt, behält das Symbol.</p></li>
+      <li><img src="../media/de/seats.webp" width="540" height="1170" loading="lazy" alt="Schwarzer Bildschirm mit dem Mond und der Frage „Wo sitzt Mond?“"><h3>3. Plätze zeigen</h3><p>Legt das Handy in die Mitte. Jeder tippt auf den Bildschirmrand, der am nächsten bei ihm ist.</p></li>
+      <li><img src="../media/de/style.webp" width="540" height="1170" loading="lazy" alt="Bildschirm „Spielstil“ mit sechs Stilen. Bluff ist ausgewählt."><h3>4. Spielstil wählen</h3><p>Nimm „Bluff“, wenn du nicht sicher bist. <a href="#styles">Die sechs Stile im Vergleich</a>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band blue" id="game">
+  <div class="in during">
+    <div>
+      <h2>Während des Spiels</h2>
+      <dl>
+        <div><dt>Irgendwo tippen</dt><dd>Dein Zug ist vorbei. Der Bildschirm wechselt zur Farbe und zum Symbol des nächsten Spielers.</dd></div>
+        <div><dt>Symbol gedrückt halten</dt><dd>Das Menü für diesen Spieler geht auf. Wähle <b>Scheidet aus</b>, <b>Setzt diese Runde aus</b> oder <b>Ist als Nächstes dran</b>.</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</dt><dd>Geht einen Schritt zurück, so oft du willst. Das holt auch einen Spieler zurück, der aus Versehen ausgeschieden ist.</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menü</dt><dd>Namen ändern, einen Spieler zurückholen, Ton oder Vibration ausschalten, einen neuen Tisch anlegen oder das Spiel beenden.</dd></div>
+      </dl>
+      <p><b>Der Pfeil zeigt auf einen Platz.</b> Dreht das Handy im Spiel also nicht. Wenn es doch verrutscht, gilt das Symbol und nicht der Pfeil.</p>
+      <p><b>Wann tippt ihr bei Bluff?</b> Wenn die Zeit zum Anzweifeln vorbei ist. Zweifelt jemand, klärt das zuerst und tippt dann.</p>
+    </div>
+    <div class="pair">
+      <img src="../media/de/turn.webp" width="540" height="1170" loading="lazy" alt="Bildschirm im Spiel: Ein großer Schirm, der Name Ben und ein Pfeil zeigen auf den Platz. Lea ist als Nächste markiert.">
+      <img src="../media/de/player.webp" width="540" height="1170" loading="lazy" alt="Spielermenü für Kaktus mit den Tasten Scheidet aus, Setzt diese Runde aus, Ist als Nächstes dran und Zurück zum Spiel.">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="styles">
+  <div class="in">
+    <h2>Sechs Spielstile, von ruhig bis wild</h2>
+    <div class="chips" id="chips" role="group" aria-label="Spielstil"></div>
+    <div class="lab" hidden>
+      <div class="about">
+        <h3 id="sname"></h3>
+        <p id="stext"></p>
+        <p class="note">Bei fünf Spielern:</p>
+        <dl id="facts"></dl>
+        <button class="button line" id="again" type="button">Neu mischen</button>
+      </div>
+      <figure>
+        <svg id="braid" role="img" aria-label="Beispiel für die Reihenfolge in fünf Runden"></svg>
+        <figcaption id="cap"></figcaption>
+      </figure>
+    </div>
+    <details>
+      <summary>Eigenen Stil bauen</summary>
+      <p>Tippe beim Spielstil auf „Anpassen“. Diese Einstellungen kannst du ändern:</p>
+      <table>
+        <thead><tr><th>Einstellung</th><th>Werte</th><th>Wirkung</th></tr></thead>
+        <tbody>
+          <tr><th>Ablauf</th><td>Runden, Strom</td><td>In Runden ist jeder einmal pro Runde dran. Im Strom lost die App nach jedem Zug aus, wer als Nächstes dran ist.</td></tr>
+          <tr><th>Mischung</th><td>Gleich, Leicht, Stark, Sturm</td><td>Um wie viele Plätze ein Spieler von einer Runde zur nächsten rücken kann.</td></tr>
+          <tr><th>Fairer Start</th><td>Aus, An</td><td>Alle beginnen gleich oft eine Runde.</td></tr>
+          <tr><th>Neue Nachbarn</th><td>Aus, An</td><td>Du kommst möglichst nicht in zwei Runden nacheinander nach demselben Spieler dran.</td></tr>
+          <tr><th>Vorschau</th><td>Ganze Runde, Nur Nächster, Keine</td><td>Wie viel von der Reihenfolge alle sehen.</td></tr>
+          <tr><th>Nach einer Runde</th><td>Weiter, Pause</td><td>Eine Pause gibt euch Zeit, Punkte zu zählen oder Karten zu geben.</td></tr>
+          <tr><th>Jemand scheidet aus</th><td>Sofort, Nach der Runde</td><td>Bei „Nach der Runde“ spielt der Spieler die Runde noch zu Ende.</td></tr>
+          <tr><th>Das Spiel endet, wenn</th><td>Einer übrig ist, Einer raus ist</td><td>Spielt um alle Plätze oder nur um einen Sieger.</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+<section class="band black" id="tokens">
+  <div class="in">
+    <h2>Die 12 Spielmarken drucken</h2>
+    <p>Ihr könnt auch nur mit Namen spielen. Aber mit einer Marke vor jedem Spieler findet ihr die Symbole schneller. Du brauchst einen 3D-Drucker, der mit vier Farben druckt.</p>
+    <ul class="tokens" id="set">
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-anchor"/></svg>Anker</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-bolt"/></svg>Blitz</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-cactus"/></svg>Kaktus</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-duck"/></svg>Ente</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-fish"/></svg>Fisch</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-house"/></svg>Haus</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-key"/></svg>Schlüssel</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-moon"/></svg>Mond</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-paw"/></svg>Pfote</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-rocket"/></svg>Rakete</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-sun"/></svg>Sonne</li>
+      <li><svg aria-hidden="true"><use href="../symbols.svg#token-umbrella"/></svg>Schirm</li>
+    </ul>
+    <div class="print">
+      <div>
+        <h3>Dateien für deinen Slicer</h3>
+        <p>Drucke zuerst die Testmarke. Sie zeigt, ob deine Farben und Einstellungen passen.</p>
+        <div class="file"><b>Bambu Studio, OrcaSlicer</b><a download href="../tokens/tokens-bambu-orca.3mf">Alle 12 <small>3MF, 1,3 MB</small></a><a download href="../tokens/test-bambu-orca.3mf">Testmarke <small>3MF, 0,1 MB</small></a></div>
+        <div class="file"><b>PrusaSlicer</b><a download href="../tokens/tokens-prusaslicer.3mf">Alle 12 <small>3MF, 1,3 MB</small></a><a download href="../tokens/test-prusaslicer.3mf">Testmarke <small>3MF, 0,1 MB</small></a></div>
+        <div class="file"><b>Andere Slicer</b><a download href="../tokens/tokens-stl.zip">Alle 12 und jede Marke einzeln <small>ZIP mit STL, 2,6 MB</small></a></div>
+        <p class="note">Die App enthält die gleichen Dateien. Dort gehen sie auch ohne Internet.</p>
+      </div>
+      <div>
+        <h3>Druck einrichten</h3>
+        <ol class="spools" aria-label="Reihenfolge der Filamente"><li>schwarz</li><li>weiß</li><li>orange</li><li>blau</li></ol>
+        <ul>
+          <li>Stelle die vier Filamente in dieser Reihenfolge ein, bevor du die Datei öffnest.</li>
+          <li>Nimm 0,2 mm Schichthöhe und keine Stützen.</li>
+          <li>Schalte „Interface shells“ ein. So bleibt das Schwarz unter den Farben massiv.</li>
+          <li>Alle 12 Marken brauchen 215 x 145 mm und Platz für den Reinigungsturm. Auf einem kleineren Drucker nimmst du zwei Platten.</li>
+          <li>STL-Dateien: Lade alle Dateien eines Ordners zusammen, als ein Objekt.</li>
+        </ul>
+        <p class="note">Für einen Bambu Lab A1 berechnet Bambu Studio 3 h 14 min und 88 g für alle 12 Marken, und 42 min und 12 g für die Testmarke.</p>
+      </div>
+      <div>
+        <h3>Die Marken am Tisch</h3>
+        <ul>
+          <li>Leg deine Marke vor dich, mit der Farbe nach oben. Die gerade Kante zeigt zu dir.</li>
+          <li>Du bist raus? Dreh die Marke um. Die Rückseite ist schwarz.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band orange" id="install">
+  <div class="in get">
+    <div>
+      <h2>Zigzug installieren</h2>
+      <p class="lead" data-lead>Die App-Datei liegt auf der Release-Seite des Projekts.</p>
+      <p class="actions"><a class="button big" data-file href="https://github.com/dennisklein/zigzug-app/releases">Release-Seite öffnen</a></p>
+      <p class="note">Android ab 8.0. Zigzug hat keine Werbung und braucht kein Konto, keine Berechtigungen und kein Internet. Die App spricht Deutsch und Englisch. Für das iPhone gibt es keine Version.</p>
+      <div class="qr"><img src="../qr-de.svg" width="132" height="132" loading="lazy" alt="QR-Code für diese Seite"><p><b>Du sitzt am Computer?</b><br>Scanne den Code, um die Seite auf dem Handy zu öffnen.</p></div>
+    </div>
+    <div>
+      <h3>Zigzug ist in keinem App-Store. Du installierst die Datei selbst:</h3>
+      <ol class="how">
+        <li><b>Lade <code>zigzug.apk</code> herunter.</b> Dein Browser warnt vielleicht vor dieser Art von Datei. Behalte die Datei.</li>
+        <li><b>Öffne die Datei</b> über die Download-Meldung oder über „Downloads“ in deiner Datei-App.</li>
+        <li><b>Erlaube die Installation.</b> Beim ersten Mal fragt Android, ob dein Browser Apps installieren darf. Tippe auf „Einstellungen“, erlaube diese Quelle und geh zurück.</li>
+        <li><b>Tippe auf „Installieren“.</b> Dann öffne Zigzug.</li>
+      </ol>
+      <p>Auf deinem Handy können die Texte anders heißen. Nach der Installation kannst du die Erlaubnis für den Browser wieder ausschalten.</p>
+      <p><b>Für ein Update</b> lädst du die neue Datei herunter und öffnest sie. Lösche die alte App nicht vorher, sonst ist euer letzter Tisch weg.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="in">
+    <h2>Fragen</h2>
+    <div class="faq">
+      <div><h3>Kann jemand zweimal nacheinander dran sein?</h3><p>Nur im Stil „Sturm“, oder wenn du ein Symbol gedrückt hältst und „Ist als Nächstes dran“ wählst. Alle anderen Stile verhindern es.</p></div>
+      <div><h3>Was, wenn jemand aus Versehen tippt?</h3><p>Tippe auf „Rückgängig“. Außerdem ignoriert die App einen zweiten Tipp in den ersten 0,6 Sekunden.</p></div>
+      <div><h3>Für welche Spiele passt die App?</h3><p>Für alle Spiele, in denen die Spieler nacheinander am Zug sind. Nimm keine neue Reihenfolge, wenn eure Regeln die Sitzordnung brauchen, zum Beispiel um Karten nach links weiterzugeben.</p></div>
+      <div><h3>Sammelt die App Daten?</h3><p>Nein. Sie hat keine Berechtigung für das Internet. Die Namen bleiben auf deinem Handy.</p></div>
+      <div><h3>Android blockiert die Installation. Warum?</h3><p>Google weitet seine Prüfung von App-Entwicklern 2027 auf alle Länder aus. Dann kann dein Handy mehr Schritte verlangen, bevor du eine App wie diese installierst. <a href="https://developer.android.com/developer-verification" hreflang="en">Mehr dazu bei Google (Englisch)</a>.</p></div>
+      <div><h3>Was bedeutet der Name?</h3><p>Der Zug geht im Zickzack über den Tisch. Daraus wird Zigzug.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band black">
+  <div class="in">
+    <p>Zigzug ist Open Source unter der <a href="https://github.com/dennisklein/zigzug-app/blob/main/LICENSE">MIT-Lizenz</a>.</p>
+    <p><a href="https://github.com/dennisklein/zigzug-app">Quellcode</a> <a href="https://github.com/dennisklein/zigzug-app/releases">Alle Releases</a> <a href="https://github.com/dennisklein/zigzug-app/issues">Problem melden</a></p>
+  </div>
+</footer>
+</body>
+</html>
