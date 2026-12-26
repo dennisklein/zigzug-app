@@ -9,9 +9,6 @@ const token = (id, attr = '') => `<svg ${attr}><use href="${BASE}symbols.svg#tok
 const TEXT = {
   en: {
     free: 'Free for Android 8.0 or later',
-    notYet: 'Free for Android 8.0 or later. The first version is not ready yet.',
-    notYetLead: 'The first version is not ready yet. Until then, watch the video or print the tokens.',
-    follow: 'Follow the project on GitHub', print: 'Print the tokens', download: 'Download the app',
     size: 'The download is approximately 4 MB.',
     names: { moon: 'Moon', duck: 'Duck', key: 'Key', umbrella: 'Umbrella', cactus: 'Cactus' },
     round: 'Round', now: (n, name) => `Round ${n}. It is the turn of ${name}.`,
@@ -32,9 +29,6 @@ const TEXT = {
   },
   de: {
     free: 'Kostenlos für Android ab 8.0',
-    notYet: 'Kostenlos für Android ab 8.0. Die erste Version ist noch nicht fertig.',
-    notYetLead: 'Die erste Version ist noch nicht fertig. Bis dahin kannst du das Video ansehen oder die Spielmarken drucken.',
-    follow: 'Dem Projekt auf GitHub folgen', print: 'Marken drucken', download: 'App herunterladen',
     size: 'Der Download hat etwa 4 MB.',
     names: { moon: 'Mond', duck: 'Ente', key: 'Schlüssel', umbrella: 'Schirm', cactus: 'Kaktus' },
     round: 'Runde', now: (n, name) => `Runde ${n}. Am Zug: ${name}.`,
@@ -55,32 +49,17 @@ const TEXT = {
   },
 }[document.documentElement.lang];
 
-/* Download button. Without an answer from GitHub, the link to the releases page stays. */
-{
-  const REPO = 'dennisklein/zigzug-app';
-  const each = (key, fn) => document.querySelectorAll(`[data-${key}]`).forEach(fn);
-  fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(async res => {
-    if (res.status === 404) {
-      each('status', e => e.textContent = TEXT.notYet);
-      each('lead', e => e.textContent = TEXT.notYetLead);
-      each('file', e => { e.textContent = TEXT.follow; e.href = `https://github.com/${REPO}`; });
-      each('get', e => { e.textContent = TEXT.print; e.href = '#tokens'; });
-      return;
-    }
-    if (!res.ok) return;
-    const release = await res.json();
-    const apk = release.assets.find(a => a.name === 'zigzug.apk');
-    if (!apk) return;
-    const size = (apk.size / 1e6).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 });
-    const facts = `Version ${release.tag_name.replace(/^v/, '')}, ${size} MB`;
-    each('status', e => e.textContent = `${TEXT.free}. ${facts}.`);
-    each('lead', e => e.textContent = `${facts}.`);
-    each('file', e => {
-      e.textContent = TEXT.download;
-      e.href = `https://github.com/${REPO}/releases/latest/download/zigzug.apk`;
-    });
-  }).catch(() => {});
-}
+/* Version and size of the latest release. Without an answer from GitHub, the general text stays. */
+fetch('https://api.github.com/repos/dennisklein/zigzug-app/releases/latest').then(async res => {
+  if (!res.ok) return;
+  const release = await res.json();
+  const apk = release.assets.find(a => a.name === 'zigzug.apk');
+  if (!apk) return;
+  const size = (apk.size / 1e6).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 });
+  const facts = `Version ${release.tag_name.replace(/^v/, '')}, ${size} MB.`;
+  document.querySelector('[data-status]').textContent = `${TEXT.free}. ${facts}`;
+  document.querySelector('[data-lead]').textContent = facts;
+}).catch(() => {});
 
 /* Video: the tall version for phones. The choice stays when the phone turns. */
 {
