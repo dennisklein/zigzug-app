@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="token_anchor">Anker</string>
+    <string name="token_bolt">Blitz</string>
+    <string name="token_cactus">Kaktus</string>
+    <string name="token_duck">Ente</string>
+    <string name="token_fish">Fisch</string>
+    <string name="token_house">Haus</string>
+    <string name="token_key">Schlüssel</string>
+    <string name="token_moon">Mond</string>
+    <string name="token_paw">Pfote</string>
+    <string name="token_rocket">Rakete</string>
+    <string name="token_sun">Sonne</string>
+    <string name="token_umbrella">Schirm</string>
+
+    <string name="back">Zurück</string>
+    <string name="continue_button">Weiter</string>
+    <string name="on">An</string>
+    <string name="off">Aus</string>
+
+    <string name="start_tagline">Jede Runde eine neue Reihenfolge</string>
+    <string name="start_continue">Weiterspielen</string>
+    <plurals name="start_same_table">
+        <item quantity="one">Gleicher Tisch, %d Spieler</item>
+        <item quantity="other">Gleicher Tisch, %d Spieler</item>
+    </plurals>
+    <string name="start_new_table">Neuer Tisch</string>
+    <string name="start_print">Spielmarken drucken</string>
+
+    <string name="who_title">Wer spielt mit?</string>
+    <string name="who_text">Tippt eure Spielmarken an. Keine Marken? Nehmt Namen oder druckt die Marken.</string>
+    <string name="who_print">Marken drucken</string>
+    <string name="who_names">Namen</string>
+    <string name="who_too_few">Mindestens 2 wählen</string>
+    <plurals name="who_continue">
+        <item quantity="one">%d Spieler. Weiter</item>
+        <item quantity="other">%d Spieler. Weiter</item>
+    </plurals>
+
+    <string name="names_title">Namen</string>
+    <string name="names_text">Freiwillig. Ein leeres Feld behält den Namen des Symbols.</string>
+    <string name="names_add">Mehr Spieler</string>
+    <string name="names_field">Name für %s</string>
+
+    <string name="seats_question">Wo sitzt %s?</string>
+    <string name="seats_hint">Tippe auf den Bildschirmrand bei deinem Platz.</string>
+    <string name="seats_even">Gleichmäßig verteilen</string>
+    <string name="seats_done">Alle haben einen Platz</string>
+    <string name="seats_done_hint">Die App zeigt auf diese Plätze. Dreht das Handy im Spiel nicht.</string>
+    <string name="seats_again">Von vorn</string>
+
+    <string name="style_title">Spielstil</string>
+    <string name="style_adjust">Anpassen</string>
+    <string name="style_start">Start</string>
+    <string name="style_seat">Sitzordnung</string>
+    <string name="style_seat_text">Der Klassiker. Keine Änderung.</string>
+    <string name="style_drift">Drift</string>
+    <string name="style_drift_text">Kleine Änderungen in jeder Runde.</string>
+    <string name="style_bluff">Bluff</string>
+    <string name="style_bluff_text">Neue Reihenfolge. Nur der Nächste ist zu sehen.</string>
+    <string name="style_strategy">Strategie</string>
+    <string name="style_strategy_text">Neue Reihenfolge. Die ganze Runde ist zu sehen.</string>
+    <string name="style_storm">Sturm</string>
+    <string name="style_storm_text">Reines Glück. Auch zwei Züge nacheinander.</string>
+    <string name="style_stream">Strom</string>
+    <string name="style_stream_text">Keine Runden. Es kann dich jederzeit treffen.</string>
+    <string name="style_own">Eigener Stil</string>
+
+    <string name="adjust_title">Anpassen</string>
+    <string name="adjust_styles">Stile</string>
+    <string name="adjust_form">Ablauf</string>
+    <string name="adjust_form_rounds">Runden</string>
+    <string name="adjust_form_stream">Strom</string>
+    <string name="adjust_mix">Mischung</string>
+    <string name="adjust_mix_same">Gleich</string>
+    <string name="adjust_mix_stir">Leicht</string>
+    <string name="adjust_mix_shake">Stark</string>
+    <string name="adjust_mix_storm">Sturm</string>
+    <string name="adjust_fair_start">Fairer Start</string>
+    <string name="adjust_new_neighbors">Neue Nachbarn</string>
+    <string name="adjust_preview">Vorschau</string>
+    <string name="adjust_preview_round">Ganze Runde</string>
+    <string name="adjust_preview_next">Nur Nächster</string>
+    <string name="adjust_preview_none">Keine</string>
+    <string name="adjust_after_round">Nach einer Runde</string>
+    <string name="adjust_go_on">Weiter</string>
+    <string name="adjust_pause">Pause</string>
+    <string name="adjust_leave">Jemand scheidet aus</string>
+    <string name="adjust_leave_now">Sofort</string>
+    <string name="adjust_leave_round">Nach der Runde</string>
+    <string name="adjust_end">Das Spiel endet, wenn</string>
+    <string name="adjust_end_left">Einer übrig ist</string>
+    <string name="adjust_end_out">Einer raus ist</string>
+
+    <string name="round_label">Runde</string>
+    <string name="round_number">Runde %d</string>
+    <string name="round_tap">Tippen zum Starten</string>
+
+    <string name="turn_next">Danach</string>
+    <string name="turn_next_name">Danach: %s</string>
+    <string name="turn_description">%s ist am Zug. Tippen für den nächsten Zug.</string>
+    <string name="turn_action">Nächster Zug</string>
+    <string name="turn_undo">Rückgängig</string>
+    <string name="turn_menu">Menü</string>
+    <string name="turn_player_menu">Spielermenü</string>
+
+    <string name="player_out">Scheidet aus</string>
+    <string name="player_out_round">Scheidet nach der Runde aus</string>
+    <string name="player_stay">Bleibt im Spiel</string>
+    <string name="player_skip">Setzt diese Runde aus</string>
+    <string name="player_skip_stream">Setzt einmal aus</string>
+    <string name="player_next">Ist als Nächstes dran</string>
+    <string name="back_to_game">Zurück zum Spiel</string>
+
+    <plurals name="menu_status">
+        <item quantity="one">Stil: %1$s, %2$d Spieler im Spiel</item>
+        <item quantity="other">Stil: %1$s, %2$d Spieler im Spiel</item>
+    </plurals>
+    <string name="menu_bring_back">Ausgeschieden. Tippen holt zurück.</string>
+    <string name="menu_sound">Ton</string>
+    <string name="menu_vibration">Vibration</string>
+    <string name="menu_names">Namen ändern</string>
+    <string name="menu_new_table">Neuer Tisch</string>
+    <string name="menu_end">Spiel beenden</string>
+
+    <string name="result_title">So seid ihr ausgeschieden</string>
+    <string name="result_text">Oben steht, wer zuerst raus war.</string>
+    <string name="result_text_bluff">Bei Bluff gewinnt, wer zuerst raus ist.</string>
+    <string name="result_still_in">%s (noch im Spiel)</string>
+    <string name="result_again">Gleicher Tisch noch einmal</string>
+
+    <string name="print_title">Spielmarken drucken</string>
+    <string name="print_text">Für 3D-Drucker, die mit 4 Farben drucken.</string>
+    <string name="print_slicer">Dein Slicer</string>
+    <string name="print_slicer_other">Andere</string>
+    <string name="print_tokens">Marken</string>
+    <string name="print_all">Alle 12</string>
+    <string name="print_test">Test: eine Ente</string>
+    <string name="print_zip">Die ZIP-Datei enthält den ganzen Satz und jede Marke einzeln. Lade alle Dateien eines Ordners als ein Objekt.</string>
+    <string name="print_filaments">Stelle zuerst diese Filamente ein. Nimm 0,2 mm Schichthöhe.</string>
+    <string name="color_black">schwarz</string>
+    <string name="color_white">weiß</string>
+    <string name="color_orange">orange</string>
+    <string name="color_blue">blau</string>
+    <string name="print_settings">Schalte „Interface shells“ ein. Keine Stützen.</string>
+    <string name="print_plate">Die 12 Marken brauchen 215 x 145 mm und Platz für den Reinigungsturm.</string>
+    <string name="print_share">Teilen</string>
+    <string name="print_save">Datei speichern</string>
+    <string name="print_saved">Die Datei ist gespeichert.</string>
+    <string name="print_failed">Die App konnte die Datei nicht speichern. Nimm einen anderen Ordner.</string>
+</resources>
