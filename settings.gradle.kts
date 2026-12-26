@@ -18,4 +18,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "zigzug"
-include(":app")
+include(":app", ":shared")

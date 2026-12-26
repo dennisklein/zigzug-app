@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: &app
       - "app/**"
+      - "shared/**"
       - "gradle/**"
       - "tokens/print/**"
       - "*.gradle.kts"
@@ -35,7 +36,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
       - name: Test and check
-        run: ./gradlew :app:testDebugUnitTest :app:lintRelease
+        run: ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:lintRelease
       - name: Build the release APK with a temporary key
         env:
           ZIGZUG_KEYSTORE: ${{ runner.temp }}/ci.jks
