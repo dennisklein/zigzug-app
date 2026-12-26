@@ -50,7 +50,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -64,15 +63,17 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.dennisklein.zigzug.AppModel
-import io.github.dennisklein.zigzug.R
 import io.github.dennisklein.zigzug.Screen
 import io.github.dennisklein.zigzug.game.Game
 import io.github.dennisklein.zigzug.game.Preview
 import io.github.dennisklein.zigzug.game.Token
+import io.github.dennisklein.zigzug.resources.*
 import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 private const val HOLD_MS = 700
 private const val TURN_CHANGE_MS = 320
@@ -143,8 +144,8 @@ private fun TurnView(model: AppModel, game: Game, enabled: Boolean, growth: () -
     val names = model.table.names
     val seats = game.seats.associateWith { model.table.seats[it] ?: 0f }
     val activeName = playerName(active, names)
-    val description = stringResource(R.string.turn_description, activeName)
-    val nextTurn = stringResource(R.string.turn_action)
+    val description = stringResource(Res.string.turn_description, activeName)
+    val nextTurn = stringResource(Res.string.turn_action)
 
     BoxWithConstraints(Modifier.fillMaxSize().background(look.ground).displayCutoutPadding()) {
         val map = remember(maxWidth, maxHeight) { SeatMap(Size(maxWidth.value, maxHeight.value)) }
@@ -240,11 +241,11 @@ private fun TurnView(model: AppModel, game: Game, enabled: Boolean, growth: () -
             val name = names[player]?.trim()
             val nextLabel = isNext && preview == Preview.Next
             val label = when {
-                nextLabel && name != null -> stringResource(R.string.turn_next_name, name)
-                nextLabel -> stringResource(R.string.turn_next)
+                nextLabel && name != null -> stringResource(Res.string.turn_next_name, name)
+                nextLabel -> stringResource(Res.string.turn_next)
                 else -> name
             }
-            val menu = stringResource(R.string.turn_player_menu)
+            val menu = stringResource(Res.string.turn_player_menu)
             val playerName = playerName(player, names)
             EdgeToken(
                 player, places.getValue(player), seats.getValue(player), label, look.text, game.seats.size,
@@ -266,11 +267,12 @@ private fun TurnView(model: AppModel, game: Game, enabled: Boolean, growth: () -
             if (player in places) LeavingToken(player, places.getValue(player), seats.getValue(player))
         }
 
-        CornerButton(R.string.turn_undo, Modifier.align(AbsoluteAlignment.TopLeft), UNDO_ICON, model.canUndo) { model.undo() }
-        CornerButton(R.string.turn_menu, Modifier.align(AbsoluteAlignment.BottomRight), MENU_ICON) { model.show(Screen.Menu) }
+        CornerButton(Res.string.turn_undo, Modifier.align(AbsoluteAlignment.TopLeft), UNDO_ICON, model.canUndo) { model.undo() }
+        CornerButton(Res.string.turn_menu, Modifier.align(AbsoluteAlignment.BottomRight), MENU_ICON) { model.show(Screen.Menu) }
     }
 }
 
+@Composable
 private fun bigNameStyle(name: String?, players: Int, symbol: Float): TextStyle {
     val size = if (name == null) symbol * .13f
     else min(48f, (if (players > 8) 120 else 160) / (.62f * name.trim().length))
@@ -334,7 +336,7 @@ private val UNDO_ICON = PathParser().parsePathString("M9 4 4 9l5 5M4 9h10a6 6 0 
 private val MENU_ICON = PathParser().parsePathString("M4 6h16M4 12h16M4 18h16").toPath()
 
 @Composable
-private fun CornerButton(label: Int, modifier: Modifier, icon: Path, enabled: Boolean = true, onClick: () -> Unit) {
+private fun CornerButton(label: StringResource, modifier: Modifier, icon: Path, enabled: Boolean = true, onClick: () -> Unit) {
     val description = stringResource(label)
     Box(
         modifier
@@ -371,7 +373,7 @@ private fun RoundView(model: AppModel, game: Game) {
             if (model.screen == Screen.Round) model.beginRound()
         }
     }
-    val start = stringResource(R.string.round_tap)
+    val start = stringResource(Res.string.round_tap)
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -385,7 +387,7 @@ private fun RoundView(model: AppModel, game: Game) {
         val places = remember(map, seats) { map.places(seats) }
         val center = Offset(maxWidth.value / 2, maxHeight.value / 2)
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.round_label), style = Title.copy(fontSize = 30.sp), color = White)
+            Text(stringResource(Res.string.round_label), style = Title.copy(fontSize = 30.sp), color = White)
             Text(game.round.toString(), style = Title.copy(fontSize = 150.sp, lineHeight = 150.sp), color = Orange)
             if (pause) Text(start, style = Label.copy(fontSize = 17.sp, fontWeight = FontWeight.Medium), color = White)
         }

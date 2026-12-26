@@ -47,7 +47,7 @@ jobs:
           ZIGZUG_KEYSTORE_PASSWORD: ${{ secrets.ZIGZUG_KEYSTORE_PASSWORD }}
         run: |
           base64 -d <<< "$KEYSTORE_BASE64" > "$ZIGZUG_KEYSTORE"
-          ./gradlew :app:testDebugUnitTest :app:assembleRelease
+          ./gradlew :shared:testAndroidHostTest :app:testDebugUnitTest :app:assembleRelease
           rm "$ZIGZUG_KEYSTORE"
           cp app/build/outputs/apk/release/app-release.apk zigzug.apk
       - name: Publish

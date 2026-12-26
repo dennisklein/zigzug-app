@@ -6,10 +6,10 @@ import io.github.dennisklein.zigzug.game.Table
 import io.github.dennisklein.zigzug.game.Token
 import io.github.dennisklein.zigzug.game.seatsFor
 import kotlin.random.Random
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class AppModelTest {
     private class MemoryStorage(var state: SavedState = SavedState()) : Storage {
@@ -51,7 +51,7 @@ class AppModelTest {
     }
 
     @Test
-    fun `undo goes back to the start of the game, also after the result`() {
+    fun `undo goes back to the start of the game and also works after the result`() {
         val model = playing()
         val start = model.game
         repeat(5) { model.tap() }

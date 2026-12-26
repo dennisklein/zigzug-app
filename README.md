@@ -15,20 +15,22 @@ Zigzug gives a card game a new turn order in each round. The phone lies in the m
 
 | Folder | Content |
 |---|---|
-| `app/` | The Android app (Kotlin, Jetpack Compose) |
+| `shared/` | The rules, the screens and the texts, without a direct use of Android (Kotlin, Compose Multiplatform) |
+| `app/` | The Android app: start, sounds, saved data and the app icon |
 | `tokens/print/` | The print files, which the app also contains |
 | `site/` | The homepage, plain HTML without a build step. The workflow `pages.yml` publishes it |
 | `ci/` | A script that plays a short game with the real APK |
 
-The rules of the turn order are in [`TurnOrder.kt`](app/src/main/kotlin/io/github/dennisklein/zigzug/game/TurnOrder.kt), and the events of a game are in [`Game.kt`](app/src/main/kotlin/io/github/dennisklein/zigzug/game/Game.kt). They do not use Android.
+The rules of the turn order are in [`TurnOrder.kt`](shared/src/commonMain/kotlin/io/github/dennisklein/zigzug/game/TurnOrder.kt), and the events of a game are in [`Game.kt`](shared/src/commonMain/kotlin/io/github/dennisklein/zigzug/game/Game.kt).
 
 ## Build the app
 
 You need JDK 17 or later and the Android SDK.
 
 ```sh
-./gradlew :app:installDebug          # install on the connected phone
-./gradlew :app:testDebugUnitTest     # rules and screens, without a phone
+./gradlew :app:installDebug            # install on the connected phone
+./gradlew :shared:testAndroidHostTest  # test the rules
+./gradlew :app:testDebugUnitTest       # test the screens, without a phone
 ./gradlew :app:testDebugUnitTest -Pscreenshots=/tmp/zigzug   # also write pictures of the screens
 ```
 
@@ -41,4 +43,4 @@ The workflow needs two repository secrets: `ZIGZUG_KEYSTORE_BASE64` (a PKCS12 fi
 
 ## License
 
-[MIT](LICENSE). The font [Rubik](https://github.com/googlefonts/rubik) has the [SIL Open Font License](app/src/main/assets/rubik-font-license.txt).
+[MIT](LICENSE). The font [Rubik](https://github.com/googlefonts/rubik) has the [SIL Open Font License](shared/src/commonMain/composeResources/files/rubik-font-license.txt).

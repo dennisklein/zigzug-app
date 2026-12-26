@@ -1,6 +1,5 @@
 package io.github.dennisklein.zigzug
 
-import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,6 +9,7 @@ import io.github.dennisklein.zigzug.game.GameRules
 import io.github.dennisklein.zigzug.game.Options
 import io.github.dennisklein.zigzug.game.Table
 import io.github.dennisklein.zigzug.game.Token
+import kotlin.time.TimeSource
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 
@@ -32,11 +32,13 @@ sealed interface Screen {
 
 enum class Signal { Turn, Round, Out }
 
-/** State and actions of the app, without Android views. */
+private val appStart = TimeSource.Monotonic.markNow()
+
+/** State and actions of the app, without the screens. */
 class AppModel(
     private val storage: Storage,
     private val rules: GameRules = GameRules(),
-    private val clock: () -> Long = SystemClock::uptimeMillis,
+    private val clock: () -> Long = { appStart.elapsedNow().inWholeMilliseconds },
 ) : ViewModel() {
 
     var state by mutableStateOf(storage.load())

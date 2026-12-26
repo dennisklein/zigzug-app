@@ -6,11 +6,11 @@ import io.github.dennisklein.zigzug.game.Token.Key
 import io.github.dennisklein.zigzug.game.Token.Moon
 import io.github.dennisklein.zigzug.game.Token.Umbrella
 import kotlin.random.Random
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 class GameRulesTest {
     private val generator = Random(7)
@@ -75,7 +75,7 @@ class GameRulesTest {
                 assertFalse(game.finished)
                 repeat(5) { game = rules.advance(game) }
             }
-            assertTrue("$leave", game.finished)
+            assertTrue(game.finished, "$leave")
         }
     }
 

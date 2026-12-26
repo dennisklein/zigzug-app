@@ -4,9 +4,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import io.github.dennisklein.zigzug.game.Token
 import kotlin.random.Random
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class SeatMapTest {
     private val screens = listOf(Size(360f, 780f), Size(394f, 700f), Size(360f, 860f), Size(560f, 700f))
@@ -36,10 +36,10 @@ class SeatMapTest {
             val places = SeatMap(screen).places(seats)
             val all = places.values.toList()
             for (i in all.indices) for (j in 0 until i) {
-                assertTrue("$screen $seats", (all[i] - all[j]).getDistance() >= 60)
+                assertTrue((all[i] - all[j]).getDistance() >= 60, "$screen $seats")
             }
             for (corner in listOf(Offset(39f, 39f), Offset(screen.width - 39, screen.height - 39))) {
-                assertTrue("$screen $seats", all.all { (it - corner).getDistance() > 27 + 37 })
+                assertTrue(all.all { (it - corner).getDistance() > 27 + 37 }, "$screen $seats")
             }
         }
     }

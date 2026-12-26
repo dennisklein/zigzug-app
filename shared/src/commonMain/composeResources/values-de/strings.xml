@@ -21,8 +21,8 @@
     <string name="start_tagline">Jede Runde eine neue Reihenfolge</string>
     <string name="start_continue">Weiterspielen</string>
     <plurals name="start_same_table">
-        <item quantity="one">Gleicher Tisch, %d Spieler</item>
-        <item quantity="other">Gleicher Tisch, %d Spieler</item>
+        <item quantity="one">Gleicher Tisch, %1$d Spieler</item>
+        <item quantity="other">Gleicher Tisch, %1$d Spieler</item>
     </plurals>
     <string name="start_new_table">Neuer Tisch</string>
     <string name="start_print">Spielmarken drucken</string>
@@ -33,16 +33,16 @@
     <string name="who_names">Namen</string>
     <string name="who_too_few">Mindestens 2 wählen</string>
     <plurals name="who_continue">
-        <item quantity="one">%d Spieler. Weiter</item>
-        <item quantity="other">%d Spieler. Weiter</item>
+        <item quantity="one">%1$d Spieler. Weiter</item>
+        <item quantity="other">%1$d Spieler. Weiter</item>
     </plurals>
 
     <string name="names_title">Namen</string>
     <string name="names_text">Freiwillig. Ein leeres Feld behält den Namen des Symbols.</string>
     <string name="names_add">Mehr Spieler</string>
-    <string name="names_field">Name für %s</string>
+    <string name="names_field">Name für %1$s</string>
 
-    <string name="seats_question">Wo sitzt %s?</string>
+    <string name="seats_question">Wo sitzt %1$s?</string>
     <string name="seats_hint">Tippe auf den Bildschirmrand bei deinem Platz.</string>
     <string name="seats_even">Gleichmäßig verteilen</string>
     <string name="seats_done">Alle haben einen Platz</string>
@@ -93,12 +93,12 @@
     <string name="adjust_end_out">Einer raus ist</string>
 
     <string name="round_label">Runde</string>
-    <string name="round_number">Runde %d</string>
+    <string name="round_number">Runde %1$d</string>
     <string name="round_tap">Tippen zum Starten</string>
 
     <string name="turn_next">Danach</string>
-    <string name="turn_next_name">Danach: %s</string>
-    <string name="turn_description">%s ist am Zug. Tippen für den nächsten Zug.</string>
+    <string name="turn_next_name">Danach: %1$s</string>
+    <string name="turn_description">%1$s ist am Zug. Tippen für den nächsten Zug.</string>
     <string name="turn_action">Nächster Zug</string>
     <string name="turn_undo">Rückgängig</string>
     <string name="turn_menu">Menü</string>
@@ -126,7 +126,7 @@
     <string name="result_title">So seid ihr ausgeschieden</string>
     <string name="result_text">Oben steht, wer zuerst raus war.</string>
     <string name="result_text_bluff">Bei Bluff gewinnt, wer zuerst raus ist.</string>
-    <string name="result_still_in">%s (noch im Spiel)</string>
+    <string name="result_still_in">%1$s (noch im Spiel)</string>
     <string name="result_again">Gleicher Tisch noch einmal</string>
 
     <string name="print_title">Spielmarken drucken</string>

@@ -1,7 +1,9 @@
 package io.github.dennisklein.zigzug.ui
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import io.github.dennisklein.zigzug.AppModel
 import io.github.dennisklein.zigzug.Screen
 
@@ -16,7 +18,11 @@ val Screen.isLight: Boolean
 @Composable
 fun App(model: AppModel) {
     val screen = model.screen
-    BackHandler(enabled = screen != Screen.Start) { model.back() }
+    NavigationBackHandler(
+        rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = screen != Screen.Start,
+        onBackCompleted = model::back,
+    )
     DesignScale(maxFontScale = if (screen.isImmersive) 1f else 1.2f) {
         when (screen) {
             Screen.Start -> StartScreen(model)

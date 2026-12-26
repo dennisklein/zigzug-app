@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlin.serialization)
 }
 
 // The release key is not in the repository. A build without it gives an unsigned release APK.
@@ -69,14 +68,11 @@ android {
 }
 
 dependencies {
-    implementation(platform(libs.compose.bom))
+    implementation(project(":shared"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core)
-    implementation(libs.androidx.lifecycle.viewmodel)
-    implementation(libs.compose.foundation)
-    implementation(libs.compose.ui)
-    implementation(libs.kotlinx.serialization.json)
 
+    debugImplementation(platform(libs.compose.bom))
     debugImplementation(libs.compose.ui.test.manifest)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)

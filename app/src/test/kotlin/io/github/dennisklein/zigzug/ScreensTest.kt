@@ -137,6 +137,26 @@ class ScreensTest {
     }
 
     @Test
+    fun `the back key goes to the screen before`() {
+        open(SavedState(five))
+        text("New table").performClick()
+        text("5 players. Continue").performClick()
+        for (screen in listOf(Screen.Who, Screen.Start)) {
+            rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+            rule.waitForIdle()
+            assertEquals(screen, model.screen)
+        }
+        rule.runOnUiThread { play(1) }
+        rule.waitForIdle()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        assertEquals(Screen.Menu, model.screen)
+        rule.runOnUiThread { model.show(Screen.Start) }
+        rule.waitForIdle()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        assertTrue(rule.activity.isFinishing)
+    }
+
+    @Test
     fun `a hold opens the player menu and the player goes out`() {
         open(SavedState(five)) { play(turns = 1) }
         picture("10-turn")

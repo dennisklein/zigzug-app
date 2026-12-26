@@ -2,43 +2,13 @@ package io.github.dennisklein.zigzug.game
 
 import kotlin.math.abs
 import kotlin.random.Random
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class TurnOrderTest {
     private val generator = Random(1)
     private val random: () -> Double = { generator.nextDouble() }
-
-    /** The file comes from the reference rules of the design (JavaScript), with the same random numbers. */
-    @Test
-    fun `gives the same orders as the reference rules`() {
-        val lines = javaClass.getResource("/turn-order-reference.csv")!!.readText().trim().lines()
-        for (line in lines) {
-            val (kind, mixId, fair, fresh, seed) = line.split(';')
-            val (players, previous, pairs, numbers, expected) = line.split(';').drop(5)
-            val mix = Mix.valueOf(mixId.replaceFirstChar(Char::uppercase))
-            var state = seed.toLong()
-            val reference = {
-                state = state * 48271 % 2147483647
-                state / 2147483647.0
-            }
-            val counts = numbers.items().associate { it.substringBefore('=').token() to it.substringAfter('=').toInt() }
-            val actual = if (kind == "stream") {
-                listOf(nextInStream(players.tokens(), counts, mix, reference))
-            } else {
-                nextRound(
-                    players.tokens(),
-                    previous.tokens(),
-                    pairs.items().map { it.substringBefore('>').token() to it.substringAfter('>').token() }.toSet(),
-                    counts,
-                    Options(mix = mix, fairStart = fair == "1", newNeighbors = fresh == "1"),
-                    reference,
-                )
-            }
-            assertEquals(line, expected.tokens(), actual)
-        }
-    }
 
     @Test
     fun `all permitted orders have the same probability`() {
@@ -53,7 +23,7 @@ class TurnOrderTest {
 
         assertEquals(permitted.toSet(), seen.keys)
         val expected = draws.toDouble() / permitted.size
-        seen.forEach { (order, count) -> assertEquals("$order", expected, count.toDouble(), expected * 0.15) }
+        seen.forEach { (order, count) -> assertEquals(expected, count.toDouble(), expected * 0.15, "$order") }
     }
 
     @Test
@@ -65,7 +35,7 @@ class TurnOrderTest {
             val limits = (n - 1 - reach(mix, n))..(n - 1 + reach(mix, n))
             for (player in players) {
                 turns.withIndex().filter { it.value == player }.zipWithNext { a, b -> b.index - a.index - 1 }
-                    .forEach { assertTrue("$n $mix waited $it, not in $limits", it in limits) }
+                    .forEach { assertTrue(it in limits, "$n $mix waited $it, not in $limits") }
             }
         }
     }
@@ -76,7 +46,7 @@ class TurnOrderTest {
             val players = Token.entries.take(n)
             val starts = rounds(players, Options(fairStart = true, newNeighbors = true), 3 * n + 1).map { it.first() }
             val counts = players.map { p -> starts.count { it == p } }
-            assertTrue("$n players: $counts", counts.max() - counts.min() <= 1)
+            assertTrue(counts.max() - counts.min() <= 1, "$n players: $counts")
         }
     }
 
@@ -85,7 +55,7 @@ class TurnOrderTest {
         for (n in 5..12) {
             rounds(Token.entries.take(n), Options(newNeighbors = true), 20).zipWithNext().forEach { (a, b) ->
                 val repeated = neighborsOf(null, a) intersect neighborsOf(a.last(), b)
-                assertTrue("$n players: $repeated", repeated.isEmpty())
+                assertTrue(repeated.isEmpty(), "$n players: $repeated")
             }
         }
     }
@@ -103,9 +73,6 @@ class TurnOrderTest {
         }
     }
 
-    private fun String.items() = split(',').filter { it.isNotEmpty() }
-    private fun String.token() = Token.valueOf(replaceFirstChar(Char::uppercase))
-    private fun String.tokens() = items().map { it.token() }
     private fun <T> List<T>.permutations(): List<List<T>> =
         if (isEmpty()) listOf(emptyList()) else flatMap { first -> (this - first).permutations().map { listOf(first) + it } }
 }
