@@ -13,6 +13,9 @@
 <meta property="og:image" content="https://dennisklein.github.io/zigzug-app/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dennisklein.github.io/zigzug-app/">
+<link rel="alternate" hreflang="en" href="https://dennisklein.github.io/zigzug-app/">
+<link rel="alternate" hreflang="de" href="https://dennisklein.github.io/zigzug-app/de/">
+<link rel="alternate" hreflang="x-default" href="https://dennisklein.github.io/zigzug-app/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -23,14 +26,20 @@
 
 <header class="band orange">
   <div class="in">
-    <nav aria-label="Page sections">
+    <div class="bar">
       <a class="logo" href="#top"><svg aria-hidden="true"><use href="symbols.svg#token-bolt"/></svg>Zigzug</a>
-      <a href="#video">Video</a>
-      <a href="#play">How to play</a>
-      <a href="#styles">Game styles</a>
-      <a href="#tokens">Tokens</a>
-      <a href="#install">Install</a>
-    </nav>
+      <nav aria-label="Page sections">
+        <a href="#video">Video</a>
+        <a href="#play">How to play</a>
+        <a href="#styles">Game styles</a>
+        <a href="#tokens">Tokens</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="langs">
+        <a href="./" hreflang="en" lang="en" aria-label="English" aria-current="page"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0 0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0 0 40"/><path stroke="#fff" stroke-width="14" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a>
+        <a href="de/" hreflang="de" lang="de" aria-label="Deutsch"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M0 0h60v14H0z"/><path fill="#D00" d="M0 13.3h60v14H0z"/><path fill="#FFCE00" d="M0 26.7h60V40H0z"/></svg>DE</a>
+      </div>
+    </div>
     <div class="hero" id="top">
       <div class="pitch">
         <h1>A new turn order for each round</h1>
