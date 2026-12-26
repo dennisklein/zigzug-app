@@ -34,6 +34,7 @@
         <a href="#styles">Game styles</a>
         <a href="#tokens">Tokens</a>
         <a href="#install">Install</a>
+        <a href="#iphone">iPhone</a>
       </nav>
       <div class="langs">
         <a href="./" hreflang="en" lang="en" aria-label="English" aria-current="page"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0 0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0 0 40"/><path stroke="#fff" stroke-width="14" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a>
@@ -45,10 +46,10 @@
         <h1>A new turn order for each round</h1>
         <p class="lead">Put your phone in the middle of the table. It shows whose turn it is. Tap it, and the next player is on.</p>
         <p class="actions">
-          <a class="button" data-get href="#install">Get the app</a>
+          <a class="button" id="get" href="#install">Get the app</a>
           <a class="button line" href="#video">Watch the video</a>
         </p>
-        <p class="note" data-status>Free for Android 8.0 or later</p>
+        <p class="note"><span data-status>Free for Android 8.0 or later</span><br><a href="#iphone">There is an iPhone app, too</a></p>
       </div>
       <div class="demo" hidden>
         <div class="table" id="table">
@@ -206,10 +207,10 @@
 <section class="band orange" id="install">
   <div class="in get">
     <div>
-      <h2>Install Zigzug</h2>
-      <p class="lead" data-lead>The app file is on the releases page of the project.</p>
-      <p class="actions"><a class="button big" data-file href="https://github.com/dennisklein/zigzug-app/releases">Open the releases page</a></p>
-      <p class="note">Android 8.0 or later. Zigzug has no ads and needs no account, no permissions and no internet. It speaks English and German. There is no version for iPhone.</p>
+      <h2>Install Zigzug on Android</h2>
+      <p class="lead" data-lead>The button always gives you the newest version.</p>
+      <p class="actions"><a class="button big" href="https://github.com/dennisklein/zigzug-app/releases/latest/download/zigzug.apk">Download the app</a></p>
+      <p class="note">Android 8.0 or later. Zigzug has no ads and needs no account, no permissions and no internet. It speaks English and German.</p>
       <div class="qr"><img src="qr.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p><b>Are you at a computer?</b><br>Scan this code to open the page on your phone.</p></div>
     </div>
     <div>
@@ -226,6 +227,24 @@
   </div>
 </section>
 
+<section class="band blue" id="iphone">
+  <div class="in during">
+    <div>
+      <h2>There is an iPhone app, too</h2>
+      <p>It has the same screens, the same six game styles, names and the print files. It is also free and open source, in English and German.</p>
+      <p><b>You cannot install it from the App Store yet.</b> Apple permits the installation on normal iPhones only through its own channels, and Zigzug is not there yet. This page will have the link when there is one.</p>
+      <p>Do you have a Mac? Then you can build the app with Xcode and put it on your own iPhone.</p>
+      <p data-ipa hidden>Are you experienced with tools such as Sideloadly or AltStore? The release has an <a href="https://github.com/dennisklein/zigzug-app/releases/latest/download/zigzug-unsigned.ipa">app file without a signature</a>. You need a computer and an Apple ID, and with a free Apple ID the app stops after 7 days. We did not test this way.</p>
+      <p class="actions"><a class="button line" href="https://github.com/dennisklein/zigzug-app#build-the-iphone-app">Build it on a Mac</a></p>
+      <p class="note">For iPhone 8 or later, with iOS 16 or later. Until now, the app was tested only on simulated iPhones.</p>
+    </div>
+    <div class="pair">
+      <img src="media/iphone-turn.webp" width="540" height="1174" loading="lazy" alt="iPhone app: a large moon and an arrow point to the seat of that player. Key is marked as next.">
+      <img src="media/iphone-start.webp" width="540" height="1174" loading="lazy" alt="iPhone app: start screen with the bolt token and the button New table.">
+    </div>
+  </div>
+</section>
+
 <section class="band" id="questions">
   <div class="in">
     <h2>Questions</h2>
@@ -233,7 +252,7 @@
       <div><h3>Can a player have two turns in a row?</h3><p>Only in the “Storm” style, or if you hold a symbol and select “Goes next”. All other styles prevent it.</p></div>
       <div><h3>What if somebody taps by accident?</h3><p>Tap “Undo”. The app also ignores a second tap in the first 0.6 seconds.</p></div>
       <div><h3>Which games does it work with?</h3><p>All games where the players take turns one after the other. Do not use a new order if your rules need the seat order, for example to pass cards to the left.</p></div>
-      <div><h3>Does the app collect data?</h3><p>No. It has no permission to use the internet. The names stay on your phone.</p></div>
+      <div><h3>Does the app collect data?</h3><p>No. It does not use the internet. The names stay on your phone.</p></div>
       <div><h3>Android blocks the installation. Why?</h3><p>Google extends its check of app developers to all countries in 2027. Then your phone can ask for more steps before you install an app like this one. <a href="https://developer.android.com/developer-verification">Read about the check at Google</a>.</p></div>
       <div><h3>What does the name mean?</h3><p>“Zug” is German for a turn in a game. The turn goes zigzag across the table.</p></div>
     </div>

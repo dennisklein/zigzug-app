@@ -35,6 +35,7 @@
         <a href="#styles">Spielstile</a>
         <a href="#tokens">Spielmarken</a>
         <a href="#install">Installieren</a>
+        <a href="#iphone">iPhone</a>
       </nav>
       <div class="langs">
         <a href="../" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0 0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0 0 40"/><path stroke="#fff" stroke-width="14" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a>
@@ -46,10 +47,10 @@
         <h1>Jede Runde eine neue Reihenfolge</h1>
         <p class="lead">Leg dein Handy in die Mitte vom Tisch. Es zeigt, wer am Zug ist. Ein Tipp, und der Nächste ist dran.</p>
         <p class="actions">
-          <a class="button" data-get href="#install">App holen</a>
+          <a class="button" id="get" href="#install">App holen</a>
           <a class="button line" href="#video">Video ansehen</a>
         </p>
-        <p class="note" data-status>Kostenlos für Android ab 8.0</p>
+        <p class="note"><span data-status>Kostenlos für Android ab 8.0</span><br><a href="#iphone">Es gibt auch eine iPhone-App</a></p>
       </div>
       <div class="demo" hidden>
         <div class="table" id="table">
@@ -207,10 +208,10 @@
 <section class="band orange" id="install">
   <div class="in get">
     <div>
-      <h2>Zigzug installieren</h2>
-      <p class="lead" data-lead>Die App-Datei liegt auf der Release-Seite des Projekts.</p>
-      <p class="actions"><a class="button big" data-file href="https://github.com/dennisklein/zigzug-app/releases">Release-Seite öffnen</a></p>
-      <p class="note">Android ab 8.0. Zigzug hat keine Werbung und braucht kein Konto, keine Berechtigungen und kein Internet. Die App spricht Deutsch und Englisch. Für das iPhone gibt es keine Version.</p>
+      <h2>Zigzug auf Android installieren</h2>
+      <p class="lead" data-lead>Der Knopf lädt immer die neueste Version.</p>
+      <p class="actions"><a class="button big" href="https://github.com/dennisklein/zigzug-app/releases/latest/download/zigzug.apk">App herunterladen</a></p>
+      <p class="note">Android ab 8.0. Zigzug hat keine Werbung und braucht kein Konto, keine Berechtigungen und kein Internet. Die App spricht Deutsch und Englisch.</p>
       <div class="qr"><img src="../qr-de.svg" width="132" height="132" loading="lazy" alt="QR-Code für diese Seite"><p><b>Du sitzt am Computer?</b><br>Scanne den Code, um die Seite auf dem Handy zu öffnen.</p></div>
     </div>
     <div>
@@ -227,6 +228,24 @@
   </div>
 </section>
 
+<section class="band blue" id="iphone">
+  <div class="in during">
+    <div>
+      <h2>Es gibt auch eine iPhone-App</h2>
+      <p>Sie hat die gleichen Bildschirme, die gleichen sechs Spielstile, Namen und die Druckdateien. Auch sie ist kostenlos und Open Source, auf Deutsch und Englisch.</p>
+      <p><b>Im App Store gibt es sie noch nicht.</b> Apple erlaubt die Installation auf normalen iPhones nur über eigene Wege, und dort ist Zigzug noch nicht. Sobald es einen Link gibt, steht er hier.</p>
+      <p>Du hast einen Mac? Dann kannst du die App mit Xcode bauen und auf dein eigenes iPhone bringen.</p>
+      <p data-ipa hidden>Du kennst dich mit Werkzeugen wie Sideloadly oder AltStore aus? Im Release liegt eine <a href="https://github.com/dennisklein/zigzug-app/releases/latest/download/zigzug-unsigned.ipa">App-Datei ohne Signatur</a>. Du brauchst einen Computer und eine Apple-ID, und mit einer kostenlosen Apple-ID läuft die App nur 7 Tage. Diesen Weg haben wir nicht getestet.</p>
+      <p class="actions"><a class="button line" href="https://github.com/dennisklein/zigzug-app#build-the-iphone-app">Am Mac selbst bauen</a></p>
+      <p class="note">Für iPhone 8 oder neuer, mit iOS 16 oder neuer. Bisher wurde die App nur auf simulierten iPhones getestet. Die Anleitung ist auf Englisch.</p>
+    </div>
+    <div class="pair">
+      <img src="../media/de/iphone-turn.webp" width="540" height="1174" loading="lazy" alt="iPhone-App: Eine große Ente und ein Pfeil zeigen auf den Platz. Mond ist als Nächstes dran.">
+      <img src="../media/de/iphone-who.webp" width="540" height="1174" loading="lazy" alt="iPhone-App: Bildschirm „Wer spielt mit?“ mit den 12 Spielmarken. Drei sind ausgewählt.">
+    </div>
+  </div>
+</section>
+
 <section class="band" id="questions">
   <div class="in">
     <h2>Fragen</h2>
@@ -234,7 +253,7 @@
       <div><h3>Kann jemand zweimal nacheinander dran sein?</h3><p>Nur im Stil „Sturm“, oder wenn du ein Symbol gedrückt hältst und „Ist als Nächstes dran“ wählst. Alle anderen Stile verhindern es.</p></div>
       <div><h3>Was, wenn jemand aus Versehen tippt?</h3><p>Tippe auf „Rückgängig“. Außerdem ignoriert die App einen zweiten Tipp in den ersten 0,6 Sekunden.</p></div>
       <div><h3>Für welche Spiele passt die App?</h3><p>Für alle Spiele, in denen die Spieler nacheinander am Zug sind. Nimm keine neue Reihenfolge, wenn eure Regeln die Sitzordnung brauchen, zum Beispiel um Karten nach links weiterzugeben.</p></div>
-      <div><h3>Sammelt die App Daten?</h3><p>Nein. Sie hat keine Berechtigung für das Internet. Die Namen bleiben auf deinem Handy.</p></div>
+      <div><h3>Sammelt die App Daten?</h3><p>Nein. Sie nutzt das Internet nicht. Die Namen bleiben auf deinem Handy.</p></div>
       <div><h3>Android blockiert die Installation. Warum?</h3><p>Google weitet seine Prüfung von App-Entwicklern 2027 auf alle Länder aus. Dann kann dein Handy mehr Schritte verlangen, bevor du eine App wie diese installierst. <a href="https://developer.android.com/developer-verification" hreflang="en">Mehr dazu bei Google (Englisch)</a>.</p></div>
       <div><h3>Was bedeutet der Name?</h3><p>Der Zug geht im Zickzack über den Tisch. Daraus wird Zigzug.</p></div>
     </div>
