@@ -44,13 +44,11 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.onLongClick
@@ -72,7 +70,6 @@ import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val HOLD_MS = 700
@@ -267,8 +264,12 @@ private fun TurnView(model: AppModel, game: Game, enabled: Boolean, growth: () -
             if (player in places) LeavingToken(player, places.getValue(player), seats.getValue(player))
         }
 
-        CornerButton(Res.string.turn_undo, Modifier.align(AbsoluteAlignment.TopLeft), UNDO_ICON, model.canUndo) { model.undo() }
-        CornerButton(Res.string.turn_menu, Modifier.align(AbsoluteAlignment.BottomRight), MENU_ICON) { model.show(Screen.Menu) }
+        RoundButton(
+            Res.string.turn_undo, UNDO_ICON, Modifier.align(AbsoluteAlignment.TopLeft).padding(12.dp), enabled = model.canUndo,
+        ) { model.undo() }
+        RoundButton(
+            Res.string.turn_menu, MENU_ICON, Modifier.align(AbsoluteAlignment.BottomRight).padding(12.dp),
+        ) { model.show(Screen.Menu) }
     }
 }
 
@@ -334,28 +335,6 @@ private fun LeavingToken(token: Token, place: Offset, seat: Float) {
 
 private val UNDO_ICON = PathParser().parsePathString("M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-3").toPath()
 private val MENU_ICON = PathParser().parsePathString("M4 6h16M4 12h16M4 18h16").toPath()
-
-@Composable
-private fun CornerButton(label: StringResource, modifier: Modifier, icon: Path, enabled: Boolean = true, onClick: () -> Unit) {
-    val description = stringResource(label)
-    Box(
-        modifier
-            .padding(12.dp)
-            .alpha(if (enabled) 1f else .35f)
-            .size(54.dp)
-            .clip(CircleShape)
-            .background(White)
-            .border(2.5.dp, Black, CircleShape)
-            .clickable(enabled, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
-        Alignment.Center,
-    ) {
-        Canvas(Modifier.size(30.dp)) {
-            val unit = size.width / 24
-            drawPath(icon.scaled(unit), Black, style = Stroke(3 * unit, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
-    }
-}
 
 private val flight = CubicBezierEasing(.3f, .1f, .2f, 1.2f)
 

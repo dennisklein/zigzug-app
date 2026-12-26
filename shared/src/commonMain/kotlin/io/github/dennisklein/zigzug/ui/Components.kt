@@ -1,6 +1,7 @@
 package io.github.dennisklein.zigzug.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,10 +18,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
@@ -35,11 +38,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -50,6 +56,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.dennisklein.zigzug.game.Token
+import io.github.dennisklein.zigzug.resources.*
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -145,6 +153,43 @@ fun Button(
     }
 }
 
+/** A circle with an [icon] of 24 x 24 units. */
+@Composable
+fun RoundButton(
+    label: StringResource,
+    icon: Path,
+    modifier: Modifier = Modifier,
+    size: Dp = 54.dp,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    val description = stringResource(label)
+    Box(
+        modifier
+            .alpha(if (enabled) 1f else .35f)
+            .size(size)
+            .clip(CircleShape)
+            .background(White)
+            .border(2.5.dp, Black, CircleShape)
+            .clickable(enabled, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = description },
+        Alignment.Center,
+    ) {
+        Canvas(Modifier.size(size * (30f / 54))) {
+            val unit = this.size.width / 24
+            drawPath(icon.scaled(unit), Black, style = Stroke(3 * unit, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+    }
+}
+
+private val BACK_ICON = PathParser().parsePathString("M20 12H4M10 6 4 12l6 6").toPath()
+
+/** Shows nothing if the phone has a back key. */
+@Composable
+fun BackButton(modifier: Modifier = Modifier, size: Dp = 54.dp, onClick: () -> Unit) {
+    if (!hasBackKey) RoundButton(Res.string.back, BACK_ICON, modifier, size, onClick = onClick)
+}
+
 /** One of several values. [accent] is the color of the selected value. */
 @Composable
 fun <T> Choice(
@@ -188,7 +233,11 @@ fun <T> Choice(
     }
 }
 
-/** A screen with a title, content that scrolls if necessary, and buttons that always stay visible. */
+/**
+ * A screen with a title, content that scrolls if necessary, and buttons that always stay visible.
+ *
+ * @param onBack for a screen that has no other button to go back
+ */
 @Composable
 fun Page(
     title: String,
@@ -196,6 +245,7 @@ fun Page(
     background: Color = White,
     content: Color = Black,
     centered: Boolean = false,
+    onBack: (() -> Unit)? = null,
     buttons: @Composable ColumnScope.() -> Unit,
     body: @Composable ColumnScope.() -> Unit,
 ) = Box(Modifier.fillMaxSize().background(background).safeDrawingPadding(), Alignment.TopCenter) {
@@ -203,7 +253,10 @@ fun Page(
         modifier.widthIn(max = 480.dp).fillMaxSize().padding(start = 22.dp, end = 22.dp, top = 18.dp, bottom = 18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(title, Modifier.semantics { heading() }, style = Title, color = content)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (onBack != null) BackButton(size = 44.dp, onClick = onBack)
+            Text(title, Modifier.semantics { heading() }, style = Title, color = content)
+        }
         BoxWithMinHeight(Modifier.weight(1f)) { minHeight ->
             Column(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = minHeight),

@@ -18,6 +18,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+actual val hasBackKey = true
+
 @Composable
 actual fun rememberPrintFile(name: String, onSaved: (Boolean) -> Unit): PrintFile {
     val context = LocalContext.current

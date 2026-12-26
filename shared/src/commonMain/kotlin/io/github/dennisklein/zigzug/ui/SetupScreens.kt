@@ -39,6 +39,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -123,6 +124,7 @@ private fun TextLink(text: String, onClick: () -> Unit) = Box(
 fun WhoScreen(model: AppModel) = Page(
     stringResource(Res.string.who_title),
     centered = true,
+    onBack = model::back,
     buttons = {
         val players = model.table.players.size
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -169,6 +171,7 @@ fun TokenGrid(columns: Int, spacing: androidx.compose.ui.unit.Dp, cell: @Composa
 fun NamesScreen(model: AppModel, inGame: Boolean) = Page(
     stringResource(Res.string.names_title),
     modifier = Modifier.imePadding(),
+    onBack = if (inGame) null else model::back,
     buttons = {
         if (inGame) {
             Button(stringResource(Res.string.back_to_game)) { model.back() }
@@ -245,6 +248,7 @@ fun SeatsScreen(model: AppModel, index: Int) = BoxWithConstraints(
     places.forEach { (token, place) ->
         EdgeToken(token, place, table.seats[token] ?: 0f, table.names[token], White, players = table.players.size)
     }
+    BackButton(Modifier.align(AbsoluteAlignment.TopLeft).padding(12.dp), onClick = model::back)
     Column(
         Modifier.align(Alignment.Center).width(212.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -339,6 +343,7 @@ private fun GameStyle.text(): String = stringResource(
 @Composable
 fun StyleScreen(model: AppModel) = Page(
     stringResource(Res.string.style_title),
+    onBack = model::back,
     buttons = {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(stringResource(Res.string.style_adjust), Modifier.weight(1f), ButtonKind.Outline) { model.show(Screen.Adjust) }

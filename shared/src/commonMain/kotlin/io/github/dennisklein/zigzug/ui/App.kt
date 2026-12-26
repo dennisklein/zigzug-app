@@ -18,9 +18,10 @@ val Screen.isLight: Boolean
 @Composable
 fun App(model: AppModel) {
     val screen = model.screen
+    // Without a back key, the gesture starts at the screen edge. There, it would catch the taps on the tokens.
     NavigationBackHandler(
         rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = screen != Screen.Start,
+        isBackEnabled = screen != Screen.Start && (hasBackKey || !screen.isImmersive),
         onBackCompleted = model::back,
     )
     DesignScale(maxFontScale = if (screen.isImmersive) 1f else 1.2f) {
